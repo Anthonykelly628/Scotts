@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lowe's | The Scotts Miracle-Gro Company — POS & Unit Insights</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Locked Co-Branded Header Gradient */
+    .cobrand-header {
+      background: linear-gradient(125deg, #004990 0%, #1E242B 52%, #007A33 100%);
+      border-bottom: 3px solid #22C55E;
+    }
+
+    /* Tabular numerals for strict financial alignment */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Custom subtle scrollbars for responsive tables */
+    .table-scroll::-webkit-scrollbar {
+      height: 8px;
+      width: 8px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 6px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 6px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Live pulse animation for status dot */
+    @keyframes pulse-kelly {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.2); }
+    }
+    .live-dot {
+      animation: pulse-kelly 2.2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#22C55E] inline-block"></span>
+      <span id="toast-message">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- 1. CO-BRANDED HEADER BANNER (LOCKED STANDARD) -->
+  <header class="cobrand-header text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Left Side: Eyebrow Badges + Title + Subtitle -->
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2.5">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-extrabold tracking-wider uppercase bg-[#004990] text-white border border-white/25 shadow-sm">
+              LOWE'S
+            </span>
+            <span class="text-slate-300 font-bold text-sm select-none">×</span>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-extrabold tracking-wider uppercase bg-[#007A33] text-white border border-white/25 shadow-sm">
+              THE SCOTTS MIRACLE-GRO COMPANY
+            </span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-[26px] font-extrabold tracking-tight text-white leading-tight">
+            Lowe's | The Scotts Miracle-Gro Company — POS &amp; Unit Insights
+          </h1>
+          <p class="mt-1 text-xs sm:text-sm text-slate-200 font-medium">
+            Arizona Retail Portfolio • 14 Stores • YoY POS &amp; Unit Performance
+          </p>
+        </div>
+
+        <!-- Right Side: Translucent Dark Pill -->
+        <div class="self-start lg:self-center">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-slate-950/55 backdrop-blur-md border border-white/15 shadow-inner">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#22C55E] live-dot"></span>
+            <span class="text-xs sm:text-sm font-semibold text-slate-100 tracking-wide">
+              LO Insights • YoY POS &amp; Unit Analysis
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. NAVIGATION TABS / VIEW SWITCHER -->
+      <nav aria-label="Dashboard Views" class="mt-6 flex flex-wrap gap-2 border-t border-white/15 pt-4">
+        <button type="button" data-tab="stores" class="tab-btn active-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-white text-slate-900 shadow-md">
+          Store Performance (14)
+        </button>
+        <button type="button" data-tab="categories" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white/10 text-slate-100 hover:bg-white/20">
+          Category Breakdown (11)
+        </button>
+        <button type="button" data-tab="skus" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white/10 text-slate-100 hover:bg-white/20">
+          Top 15 SKUs
+        </button>
+        <button type="button" data-tab="weather" class="tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white/10 text-slate-100 hover:bg-white/20 flex items-center gap-1.5">
+          <span>AZ 7-Day Weather</span>
+          <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-[#22C55E]/25 text-[#86EFAC] border border-[#22C55E]/40">4 Markets</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: STORE PERFORMANCE (14 STORES)                                  -->
+    <!-- ===================================================================== -->
+    <section id="view-stores" class="view-section space-y-6">
+      <!-- 4 Executive KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total CY POS</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-bold tabular-nums bg-[#FEE2E2] text-[#B91C1C]">-5%</span>
+          </div>
+          <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">$67,722</div>
+          <div class="mt-1.5 text-xs font-medium text-slate-600 tabular-nums">
+            Variance: <span class="font-bold text-[#B91C1C]">-$3,204</span> vs PY
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total PY POS</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700">Prior Year</span>
+          </div>
+          <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">$70,926</div>
+          <div class="mt-1.5 text-xs font-medium text-slate-600 tabular-nums">
+            CY AUR <span class="font-bold text-slate-800">$16.65</span> vs PY AUR <span class="font-bold text-slate-800">$16.64</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Net POS Variance</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-bold tabular-nums bg-[#FEE2E2] text-[#B91C1C]">-5%</span>
+          </div>
+          <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-[#B91C1C] tabular-nums">-$3,204</div>
+          <div class="mt-1.5 text-xs font-medium text-slate-600">
+            3 of 14 stores delivering positive YoY POS growth
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total CY Units</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-bold tabular-nums bg-[#FEE2E2] text-[#B91C1C]">-5%</span>
+          </div>
+          <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">4,067</div>
+          <div class="mt-1.5 text-xs font-medium text-slate-600 tabular-nums">
+            vs 4,262 PY (<span class="font-bold text-[#B91C1C]">-195</span> units)
+          </div>
+        </div>
+      </div>
+
+      <!-- Top 3 Performing Stores Spotlight + Volume Leader Callout -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+        <!-- Spotlight #1 -->
+        <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#DCFCE7] text-[#15803D]">#1 Growth Store</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold tabular-nums bg-[#DCFCE7] text-[#15803D]">+39%</span>
+          </div>
+          <div class="text-base font-extrabold text-slate-900">LOWE'S INC 1707</div>
+          <div class="mt-2 flex flex-wrap items-center gap-2 text-xs font-bold tabular-nums">
+            <span class="px-2 py-1 rounded bg-[#DCFCE7] text-[#15803D]">+$1,371 POS</span>
+            <span class="px-2 py-1 rounded bg-[#DCFCE7] text-[#15803D]">+6 units</span>
+          </div>
+          <div class="mt-2 text-[11px] text-slate-500 tabular-nums">CY: $4,878 vs PY: $3,508</div>
+        </div>
+
+        <!-- Spotlight #2 -->
+        <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#DCFCE7] text-[#15803D]">#2 Growth Store</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold tabular-nums bg-[#DCFCE7] text-[#15803D]">+18%</span>
+          </div>
+          <div class="text-base font-extrabold text-slate-900">LOWE'S INC 3000</div>
+          <div class="mt-2 flex flex-wrap items-center gap-2 text-xs font-bold tabular-nums">
+            <span class="px-2 py-1 rounded bg-[#DCFCE7] text-[#15803D]">+$1,010 POS</span>
+            <span class="px-2 py-1 rounded bg-[#DCFCE7] text-[#15803D]">+80 units</span>
+          </div>
+          <div class="mt-2 text-[11px] text-slate-500 tabular-nums">CY: $6,590 vs PY: $5,580</div>
+        </div>
+
+        <!-- Spotlight #3 -->
+        <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#DCFCE7] text-[#15803D]">#3 Growth Store</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold tabular-nums bg-[#DCFCE7] text-[#15803D]">+13%</span>
+          </div>
+          <div class="text-base font-extrabold text-slate-900">LOWE'S INC 2272</div>
+          <div class="mt-2 flex flex-wrap items-center gap-2 text-xs font-bold tabular-nums">
+            <span class="px-2 py-1 rounded bg-[#DCFCE7] text-[#15803D]">+$555 POS</span>
+            <span class="px-2 py-1 rounded bg-[#DCFCE7] text-[#15803D]">+22 units</span>
+          </div>
+          <div class="mt-2 text-[11px] text-slate-500 tabular-nums">CY: $4,949 vs PY: $4,393</div>
+        </div>
+
+        <!-- Volume Leader Callout -->
+        <div class="rounded-2xl p-4 text-white shadow-sm border border-[#004990]" style="background: linear-gradient(135deg, #004990 0%, #0F2942 100%);">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-white/15 text-white">Portfolio Volume Leader</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold tabular-nums bg-[#22C55E] text-slate-950">12% Share</span>
+          </div>
+          <div class="text-base font-extrabold text-white">LOWE'S INC 2808</div>
+          <div class="mt-2 flex flex-wrap items-center gap-2 text-xs font-bold tabular-nums">
+            <span class="px-2 py-1 rounded bg-white/15 text-white">$8,198 CY POS</span>
+            <span class="px-2 py-1 rounded bg-white/15 text-white">440 units</span>
+          </div>
+          <div class="mt-2 text-[11px] text-blue-200 tabular-nums">#1 revenue &amp; unit volume store in AZ</div>
+        </div>
+      </div>
+
+      <!-- Interactive Store Performance Table Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Toolbar -->
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-slate-50/70">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="relative">
+              <input
+                type="text"
+                id="store-search"
+                placeholder="Search store # or name..."
+                class="w-full sm:w-64 pl-9 pr-4 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004990] focus:border-[#004990]"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="store-filter-pills">
+              <button type="button" data-filter="all" class="filter-pill px-3 py-2 rounded-xl text-xs font-bold bg-[#004990] text-white cursor-pointer">All Stores</button>
+              <button type="button" data-filter="positive" class="filter-pill px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer">Positive Growth</button>
+              <button type="button" data-filter="negative" class="filter-pill px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer">Negative Variance</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copyTableTSV('stores')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition cursor-pointer">
+              Copy Table to Clipboard
+            </button>
+            <button type="button" onclick="exportTableCSV('stores')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#007A33] text-white hover:bg-[#006329] transition cursor-pointer shadow-sm">
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse" id="stores-table">
+            <thead>
+              <tr class="bg-slate-100/90 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600 select-none">
+                <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900" data-sort="name">Store Name <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="cyPos">CY POS <span class="sort-ind">▼</span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="pyPos">PY POS <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="posDiff">POS Diff ($) <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="posPct">POS % <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="sharePct">POS Share <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="cyUnits">CY Units <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="pyUnits">PY Units <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="unitDiff">Unit Diff <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="unitPct">Unit % <span class="sort-ind"></span></th>
+              </tr>
+            </thead>
+            <tbody id="stores-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+            <tfoot id="stores-tfoot" class="bg-slate-900 text-white font-bold text-sm sticky bottom-0"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: CATEGORY BREAKDOWN (11 CATEGORIES)                             -->
+    <!-- ===================================================================== -->
+    <section id="view-categories" class="view-section hidden space-y-6">
+      <!-- Top 3 Growth Categories + Volume Leader Callout -->
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+        <!-- #1 Growth Category -->
+        <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#DCFCE7] text-[#15803D]">#1 Growth Category</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold tabular-nums bg-[#DCFCE7] text-[#15803D]">+47%</span>
+          </div>
+          <div class="text-base font-extrabold text-slate-900">MULCH</div>
+          <div class="mt-2 flex flex-wrap items-center gap-2 text-xs font-bold tabular-nums">
+            <span class="px-2 py-1 rounded bg-[#DCFCE7] text-[#15803D]">+$317 POS</span>
+            <span class="px-2 py-1 rounded bg-[#DCFCE7] text-[#15803D]">+67 units</span>
+          </div>
+          <div class="mt-2 text-[11px] text-slate-500 tabular-nums">CY: $994 vs PY: $677</div>
+        </div>
+
+        <!-- #2 Growth Category -->
+        <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#DCFCE7] text-[#15803D]">#2 Growth Category</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold tabular-nums bg-[#DCFCE7] text-[#15803D]">+13%</span>
+          </div>
+          <div class="text-base font-extrabold text-slate-900">SPREADERS</div>
+          <div class="mt-2 flex flex-wrap items-center gap-2 text-xs font-bold tabular-nums">
+            <span class="px-2 py-1 rounded bg-[#DCFCE7] text-[#15803D]">+$35 POS</span>
+            <span class="px-2 py-1 rounded bg-[#FEE2E2] text-[#B91C1C]">-1 unit</span>
+          </div>
+          <div class="mt-2 text-[11px] text-slate-500 tabular-nums">CY: $311 vs PY: $276</div>
+        </div>
+
+        <!-- #3 Growth Category -->
+        <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#DCFCE7] text-[#15803D]">#3 Growth Category</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold tabular-nums bg-[#DCFCE7] text-[#15803D]">+3%</span>
+          </div>
+          <div class="text-base font-extrabold text-slate-900">WEED</div>
+          <div class="mt-2 flex flex-wrap items-center gap-2 text-xs font-bold tabular-nums">
+            <span class="px-2 py-1 rounded bg-[#DCFCE7] text-[#15803D]">+$443 POS</span>
+            <span class="px-2 py-1 rounded bg-[#FEE2E2] text-[#B91C1C]">-11 units</span>
+          </div>
+          <div class="mt-2 text-[11px] text-slate-500 tabular-nums">CY: $14,763 vs PY: $14,321</div>
+        </div>
+
+        <!-- Volume Leader Callout -->
+        <div class="rounded-2xl p-4 text-white shadow-sm border border-[#007A33]" style="background: linear-gradient(135deg, #007A33 0%, #0D3B22 100%);">
+          <div class="flex items-center justify-between mb-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wide bg-white/15 text-white">Category Volume Leader</span>
+            <span class="px-2 py-0.5 rounded-md text-xs font-extrabold tabular-nums bg-[#22C55E] text-slate-950">43% Share</span>
+          </div>
+          <div class="text-base font-extrabold text-white">ROUNDUP</div>
+          <div class="mt-2 flex flex-wrap items-center gap-2 text-xs font-bold tabular-nums">
+            <span class="px-2 py-1 rounded bg-white/15 text-white">$28,978 CY POS</span>
+            <span class="px-2 py-1 rounded bg-white/15 text-white">1,118 units</span>
+          </div>
+          <div class="mt-2 text-[11px] text-emerald-200 tabular-nums">43% of total AZ portfolio POS</div>
+        </div>
+      </div>
+
+      <!-- Interactive Category Table Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-slate-50/70">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="relative">
+              <input
+                type="text"
+                id="cat-search"
+                placeholder="Search category..."
+                class="w-full sm:w-64 pl-9 pr-4 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004990]"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="cat-filter-pills">
+              <button type="button" data-filter="all" class="filter-pill px-3 py-2 rounded-xl text-xs font-bold bg-[#004990] text-white cursor-pointer">All Categories</button>
+              <button type="button" data-filter="positive" class="filter-pill px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer">Positive Growth</button>
+              <button type="button" data-filter="negative" class="filter-pill px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer">Negative Variance</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copyTableTSV('categories')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition cursor-pointer">
+              Copy Table to Clipboard
+            </button>
+            <button type="button" onclick="exportTableCSV('categories')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#007A33] text-white hover:bg-[#006329] transition cursor-pointer shadow-sm">
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse" id="categories-table">
+            <thead>
+              <tr class="bg-slate-100/90 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600 select-none">
+                <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900" data-sort="name">Category <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="cyPos">CY POS <span class="sort-ind">▼</span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="pyPos">PY POS <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="posDiff">POS Diff ($) <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="posPct">POS % <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="sharePct">POS Share <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="cyUnits">CY Units <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="pyUnits">PY Units <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="unitDiff">Unit Diff <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="unitPct">Unit % <span class="sort-ind"></span></th>
+              </tr>
+            </thead>
+            <tbody id="categories-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+            <tfoot id="categories-tfoot" class="bg-slate-900 text-white font-bold text-sm sticky bottom-0"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: TOP 15 SKUS                                                    -->
+    <!-- ===================================================================== -->
+    <section id="view-skus" class="view-section hidden space-y-6">
+      <!-- Summary Banner -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#004990]">Core Portfolio Concentration</span>
+          <h2 class="text-lg font-extrabold text-slate-900 mt-0.5">Top 15 SKUs Drive $40,410 CY POS (60% of Total Portfolio)</h2>
+          <p class="text-xs text-slate-600 mt-0.5">Strong momentum across Ortho GroundClear, Roundup Weed &amp; Grass / Dual Action, and new Miracle-Gro Outdoor All Purpose Potting Mix.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 tabular-nums">
+          <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#DCFCE7] text-[#15803D]">+$9,784 POS (+32%)</span>
+          <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#DCFCE7] text-[#15803D]">+523 Units (+58%)</span>
+        </div>
+      </div>
+
+      <!-- Interactive Top 15 SKUs Table Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 bg-slate-50/70">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="relative">
+              <input
+                type="text"
+                id="sku-search"
+                placeholder="Search SKU description..."
+                class="w-full sm:w-64 pl-9 pr-4 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#004990]"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+            </div>
+            <div class="flex flex-wrap gap-1.5" id="sku-filter-pills">
+              <button type="button" data-filter="all" class="filter-pill px-3 py-2 rounded-xl text-xs font-bold bg-[#004990] text-white cursor-pointer">All SKUs</button>
+              <button type="button" data-filter="positive" class="filter-pill px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer">Positive / New</button>
+              <button type="button" data-filter="negative" class="filter-pill px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 cursor-pointer">Negative Variance</button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copyTableTSV('skus')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition cursor-pointer">
+              Copy Table to Clipboard
+            </button>
+            <button type="button" onclick="exportTableCSV('skus')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#007A33] text-white hover:bg-[#006329] transition cursor-pointer shadow-sm">
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto table-scroll">
+          <table class="w-full text-left border-collapse" id="skus-table">
+            <thead>
+              <tr class="bg-slate-100/90 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-600 select-none">
+                <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900" data-sort="rank"># <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 cursor-pointer hover:text-slate-900" data-sort="name">SKU Description <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="cyPos">CY POS <span class="sort-ind">▼</span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="pyPos">PY POS <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="posDiff">POS Diff ($) <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="posPct">POS % <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="cyUnits">CY Units <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="pyUnits">PY Units <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="unitDiff">Unit Diff <span class="sort-ind"></span></th>
+                <th class="py-3.5 px-4 text-right cursor-pointer hover:text-slate-900" data-sort="unitPct">Unit % <span class="sort-ind"></span></th>
+              </tr>
+            </thead>
+            <tbody id="skus-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+            <tfoot id="skus-tfoot" class="bg-slate-900 text-white font-bold text-sm sticky bottom-0"></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: AZ 7-DAY WEATHER (4 REQUESTED GEOGRAPHIES ONLY)                -->
+    <!-- ===================================================================== -->
+    <section id="view-weather" class="view-section hidden space-y-6">
+      <!-- Weather Header & Interactive City Filter Pills -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800">Mon Dec 14 – Sun Dec 20, 2026</span>
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-sky-100 text-sky-800">0% Precipitation</span>
+          </div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5">Arizona 7-Day Store Market Weather Outlook</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Regional forecast across Metro Tucson, Casa Grande, Sierra Vista &amp; Phoenix for Lawn &amp; Garden inventory positioning.</p>
+        </div>
+
+        <!-- City Filter Pills -->
+        <div class="flex flex-wrap gap-2" id="weather-filter-pills">
+          <button type="button" data-city="all" class="weather-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-[#004990] text-white shadow-sm cursor-pointer">All Markets (4)</button>
+          <button type="button" data-city="Metro Tucson" class="weather-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Metro Tucson</button>
+          <button type="button" data-city="Casa Grande" class="weather-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Casa Grande</button>
+          <button type="button" data-city="Sierra Vista" class="weather-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Sierra Vista</button>
+          <button type="button" data-city="Phoenix" class="weather-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Phoenix</button>
+        </div>
+      </div>
+
+      <!-- Weather Forecast Cards Container -->
+      <div id="weather-cards-grid" class="grid grid-cols-1 gap-5"></div>
+
+      <!-- Lawn & Garden Merchandising Action Callouts -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="w-3 h-3 rounded-full bg-[#007A33]"></span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Arizona Lawn &amp; Garden Merchandising Action Plan (Dec 14–20)</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Callout 1 -->
+          <div class="rounded-xl p-4 bg-emerald-50/70 border border-emerald-200">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#007A33]">1. Winter Weed Control</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#DCFCE7] text-[#15803D]">70°F–76°F Peak</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm mb-1">Ortho GroundClear &amp; Roundup</h4>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Dry 0% precipitation all week warming into the low-to-mid 70s across Metro Tucson (76°F), Phoenix (74°F), and Casa Grande (73°F) creates ideal daytime absorption conditions for winter desert weeds. Feature <strong>Ortho GroundClear YLVK 1GAL/2GAL</strong> and <strong>Roundup W&amp;G4 / Dual Action</strong> on main aisle endcaps.
+            </p>
+          </div>
+
+          <!-- Callout 2 -->
+          <div class="rounded-xl p-4 bg-blue-50/70 border border-blue-200">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#004990]">2. Container &amp; Patio Refresh</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-[#004990]">Sunny Week</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm mb-1">Miracle-Gro Outdoor Potting Mix</h4>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              With abundant sunshine and 300 combined units already moving on <strong>MG Outdoor AP Pot Mix (25QT &amp; 50QT)</strong>, position pallet drops near outdoor garden registers to capture winter patio planter and raised-bed refreshes once morning frost lifts.
+            </p>
+          </div>
+
+          <!-- Callout 3 -->
+          <div class="rounded-xl p-4 bg-amber-50/70 border border-amber-200">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800">3. Cold-Night Perimeter Defense</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">30°F–40°F Lows</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-sm mb-1">Rodent &amp; Home Perimeter Protection</h4>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Monday morning freeze warnings in <strong>Metro Tucson (30°F)</strong> and <strong>Casa Grande (38°F)</strong> alongside 33°F–35°F lows in <strong>Sierra Vista</strong> drive pests indoors. Cross-merchandise <strong>Rodent ($2,695 CY POS, +5% units)</strong> and <strong>Ortho Home Defense</strong> near winterization &amp; weatherstripping bays.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>LO Insights • Lowe's × The Scotts Miracle-Gro Company • Arizona Retail Portfolio (14 Stores)</div>
+      <div class="tabular-nums">All dollar values rounded to whole dollars • Variances formatted with explicit signs</div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT EMBEDDED DATASETS
+    // =========================================================================
+    const rawStores = [
+      { name: "LOWE'S INC 1707", cyPos: 4878.3, pyPos: 3507.6, cyUnits: 274, pyUnits: 268 },
+      { name: "LOWE'S INC 3000", cyPos: 6590.0, pyPos: 5579.7, cyUnits: 382, pyUnits: 302 },
+      { name: "LOWE'S INC 2272", cyPos: 4948.6, pyPos: 4393.2, cyUnits: 270, pyUnits: 248 },
+      { name: "LOWE'S INC 1638", cyPos: 1854.0, pyPos: 1774.0, cyUnits: 148, pyUnits: 154 },
+      { name: "LOWE'S INC 1754", cyPos: 4668.2, pyPos: 4706.0, cyUnits: 351, pyUnits: 329 },
+      { name: "LOWE'S INC 1032", cyPos: 4917.3, pyPos: 5108.8, cyUnits: 255, pyUnits: 318 },
+      { name: "LOWE'S INC 1791", cyPos: 3352.5, pyPos: 3634.3, cyUnits: 248, pyUnits: 240 },
+      { name: "LOWE'S INC 1090", cyPos: 7220.6, pyPos: 7975.7, cyUnits: 346, pyUnits: 409 },
+      { name: "LOWE'S INC 2527", cyPos: 6688.9, pyPos: 7527.7, cyUnits: 370, pyUnits: 421 },
+      { name: "LOWE'S INC 2582", cyPos: 4196.6, pyPos: 4746.5, cyUnits: 231, pyUnits: 287 },
+      { name: "LOWE'S INC 2808", cyPos: 8197.6, pyPos: 9392.0, cyUnits: 440, pyUnits: 452 },
+      { name: "LOWE'S INC 714",  cyPos: 4415.7, pyPos: 5213.6, cyUnits: 296, pyUnits: 360 },
+      { name: "LOWE'S INC 2663", cyPos: 1764.2, pyPos: 2201.8, cyUnits: 178, pyUnits: 193 },
+      { name: "LOWE'S INC 674",  cyPos: 4029.4, pyPos: 5165.2, cyUnits: 278, pyUnits: 281 }
+    ];
+
+    const rawCategories = [
+      { name: "MULCH",            cyPos: 994.2,   pyPos: 677.0,   cyUnits: 207,  pyUnits: 140 },
+      { name: "SPREADERS",        cyPos: 310.8,   pyPos: 275.8,   cyUnits: 10,   pyUnits: 11 },
+      { name: "WEED",             cyPos: 14763.2, pyPos: 14320.7, cyUnits: 494,  pyUnits: 505 },
+      { name: "ROUNDUP",          cyPos: 28978.0, pyPos: 29109.7, cyUnits: 1118, pyUnits: 1136 },
+      { name: "RODENT",           cyPos: 2694.7,  pyPos: 2852.1,  cyUnits: 318,  pyUnits: 304 },
+      { name: "SOILS",            cyPos: 13776.8, pyPos: 15047.0, cyUnits: 1526, pyUnits: 1560 },
+      { name: "OUTDOOR INSECT",   cyPos: 148.1,   pyPos: 180.1,   cyUnits: 10,   pyUnits: 14 },
+      { name: "GRASS SEED",       cyPos: 1010.4,  pyPos: 1341.7,  cyUnits: 28,   pyUnits: 34 },
+      { name: "LAWN FERTILIZERS", cyPos: 1142.6,  pyPos: 1588.2,  cyUnits: 30,   pyUnits: 87 },
+      { name: "PLANT FOOD",       cyPos: 2735.7,  pyPos: 3804.0,  cyUnits: 244,  pyUnits: 358 },
+      { name: "INDOOR INSECT",    cyPos: 1167.8,  pyPos: 1729.7,  cyUnits: 82,   pyUnits: 113 }
+    ];
+
+    const rawSkus = [
+      { rank: 1,  name: "ORTHO GC YLVK RTU 1GAL/4",         cyPos: 4760.0, pyPos: 4086.8, cyUnits: 134, pyUnits: 121 },
+      { rank: 2,  name: "3X RUP W&G4 RTU SSW 1GAL/4",       cyPos: 3675.2, pyPos: 2455.0, cyUnits: 145, pyUnits: 84 },
+      { rank: 3,  name: "ORTHO GC YLVK CONC2 2GAL/2",       cyPos: 3571.7, pyPos: 1748.9, cyUnits: 71,  pyUnits: 34 },
+      { rank: 4,  name: "4X RUP DA RTU SSW 1GAL/4",         cyPos: 3444.9, pyPos: 2786.6, cyUnits: 105, pyUnits: 71 },
+      { rank: 5,  name: "3X RUP W&G4 CONC 64OZ/6",          cyPos: 3366.2, pyPos: 2618.0, cyUnits: 77,  pyUnits: 60 },
+      { rank: 6,  name: "ORTHO GC YLVK CONC2 1GAL/4",       cyPos: 3311.7, pyPos: 2263.2, cyUnits: 108, pyUnits: 77 },
+      { rank: 7,  name: "3X RUP W&G4 CONC 32OZ/72",         cyPos: 3176.8, pyPos: 3065.0, cyUnits: 121, pyUnits: 112 },
+      { rank: 8,  name: "3X RUP W&G4 RTU REFILL 1.25GAL/4", cyPos: 3002.1, pyPos: 3101.8, cyUnits: 182, pyUnits: 160 },
+      { rank: 9,  name: "4X RUP DA365 RTU WAND 1GAL/4",     cyPos: 2597.2, pyPos: 3419.9, cyUnits: 56,  pyUnits: 71 },
+      { rank: 10, name: "MG OUTDOOR AP POT MIX 25QT/35",    cyPos: 2213.6, pyPos: 0.0,    cyUnits: 197, pyUnits: 0 },
+      { rank: 11, name: "MG OUTDOOR AP POT MIX 50QT/39",    cyPos: 1778.4, pyPos: 0.0,    cyUnits: 103, pyUnits: 0 },
+      { rank: 12, name: "4X RUP DA365 CONC 32OZ/6",         cyPos: 1628.2, pyPos: 1908.6, cyUnits: 32,  pyUnits: 33 },
+      { rank: 13, name: "4X RUP DA365 RTU REFILL 1.25GAL/4",cyPos: 1363.0, pyPos: 1097.6, cyUnits: 42,  pyUnits: 30 },
+      { rank: 14, name: "ORTHO GC YLVK REFILL 1GAL/4",      cyPos: 1290.4, pyPos: 1148.1, cyUnits: 41,  pyUnits: 37 },
+      { rank: 15, name: "3X RUP W&G4 CONC 1GAL/4",          cyPos: 1230.3, pyPos: 926.2,  cyUnits: 15,  pyUnits: 11 }
+    ];
+
+    const weatherData = [
+      {
+        city: "Metro Tucson",
+        state: "AZ",
+        badge: "AM Freeze Alert Mon",
+        days: [
+          { day: "Mon", date: "Dec 14", high: 62, low: 30, cond: "Sunny / AM Freeze Warning", precip: 0, alert: true },
+          { day: "Tue", date: "Dec 15", high: 68, low: 36, cond: "Sunny", precip: 0 },
+          { day: "Wed", date: "Dec 16", high: 70, low: 38, cond: "Sunny", precip: 0 },
+          { day: "Thu", date: "Dec 17", high: 72, low: 40, cond: "Clear & Sunny", precip: 0 },
+          { day: "Fri", date: "Dec 18", high: 73, low: 42, cond: "Sunny", precip: 0 },
+          { day: "Sat", date: "Dec 19", high: 75, low: 44, cond: "Sunny", precip: 0 },
+          { day: "Sun", date: "Dec 20", high: 76, low: 46, cond: "Mostly Sunny", precip: 0 }
+        ]
+      },
+      {
+        city: "Casa Grande",
+        state: "AZ",
+        badge: "AM Freeze Alert Mon",
+        days: [
+          { day: "Mon", date: "Dec 14", high: 62, low: 38, cond: "Sunny / AM Freeze Warning", precip: 0, alert: true },
+          { day: "Tue", date: "Dec 15", high: 67, low: 39, cond: "Sunny", precip: 0 },
+          { day: "Wed", date: "Dec 16", high: 69, low: 41, cond: "Sunny", precip: 0 },
+          { day: "Thu", date: "Dec 17", high: 70, low: 42, cond: "Mostly Clear", precip: 0 },
+          { day: "Fri", date: "Dec 18", high: 71, low: 43, cond: "Sunny", precip: 0 },
+          { day: "Sat", date: "Dec 19", high: 72, low: 44, cond: "Sunny", precip: 0 },
+          { day: "Sun", date: "Dec 20", high: 73, low: 46, cond: "Sunny", precip: 0 }
+        ]
+      },
+      {
+        city: "Sierra Vista",
+        state: "AZ",
+        badge: "High Elevation Cool",
+        days: [
+          { day: "Mon", date: "Dec 14", high: 58, low: 35, cond: "Sunny", precip: 0 },
+          { day: "Tue", date: "Dec 15", high: 62, low: 33, cond: "Sunny", precip: 0 },
+          { day: "Wed", date: "Dec 16", high: 65, low: 35, cond: "Sunny", precip: 0 },
+          { day: "Thu", date: "Dec 17", high: 67, low: 37, cond: "Sunny", precip: 0 },
+          { day: "Fri", date: "Dec 18", high: 69, low: 38, cond: "Sunny", precip: 0 },
+          { day: "Sat", date: "Dec 19", high: 71, low: 40, cond: "Sunny", precip: 0 },
+          { day: "Sun", date: "Dec 20", high: 73, low: 42, cond: "Mostly Sunny", precip: 0 }
+        ]
+      },
+      {
+        city: "Phoenix",
+        state: "AZ",
+        badge: "Metro Core",
+        days: [
+          { day: "Mon", date: "Dec 14", high: 63, low: 39, cond: "Sunny", precip: 0 },
+          { day: "Tue", date: "Dec 15", high: 68, low: 40, cond: "Sunny", precip: 0 },
+          { day: "Wed", date: "Dec 16", high: 70, low: 42, cond: "Sunny", precip: 0 },
+          { day: "Thu", date: "Dec 17", high: 71, low: 43, cond: "Sunny", precip: 0 },
+          { day: "Fri", date: "Dec 18", high: 71, low: 43, cond: "Sunny", precip: 0 },
+          { day: "Sat", date: "Dec 19", high: 72, low: 44, cond: "Sunny", precip: 0 },
+          { day: "Sun", date: "Dec 20", high: 74, low: 46, cond: "Sunny", precip: 0 }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STRICT NUMBER & VARIANCE FORMATTING HELPERS
+    // =========================================================================
+    function formatDollar(val) {
+      const rounded = Math.round(val);
+      if (rounded < 0) {
+        return "-$" + Math.abs(rounded).toLocaleString("en-US");
+      }
+      return "$" + rounded.toLocaleString("en-US");
+    }
+
+    function formatSignedDollar(val) {
+      const rounded = Math.round(val);
+      if (rounded > 0) return "+$" + rounded.toLocaleString("en-US");
+      if (rounded < 0) return "-$" + Math.abs(rounded).toLocaleString("en-US");
+      return "$0";
+    }
+
+    function formatInt(val) {
+      return Math.round(val).toLocaleString("en-US");
+    }
+
+    function formatSignedInt(val) {
+      const rounded = Math.round(val);
+      if (rounded > 0) return "+" + rounded.toLocaleString("en-US");
+      if (rounded < 0) return "-" + Math.abs(rounded).toLocaleString("en-US");
+      return "0";
+    }
+
+    function formatPct(val) {
+      if (val === null || val === undefined || isNaN(val)) return "New";
+      const rounded = Math.round(val);
+      if (rounded > 0) return "+" + rounded + "%";
+      if (rounded < 0) return rounded + "%";
+      return "0%";
+    }
+
+    function formatSharePct(val) {
+      return Math.round(val) + "%";
+    }
+
+    function getBadgeClasses(numericVal, isNew = false) {
+      if (isNew || numericVal === 0 || Object.is(numericVal, -0)) {
+        return "bg-[#F1F5F9] text-[#475569]";
+      }
+      if (numericVal > 0) {
+        return "bg-[#DCFCE7] text-[#15803D]";
+      }
+      return "bg-[#FEE2E2] text-[#B91C1C]";
+    }
+
+    // =========================================================================
+    // 3. DATA ENRICHMENT & STATE MANAGEMENT
+    // =========================================================================
+    const totalPortfolioCyPos = rawStores.reduce((acc, s) => acc + s.cyPos, 0);
+
+    function enrichItems(items) {
+      return items.map(item => {
+        const posDiff = item.cyPos - item.pyPos;
+        const isNewPos = item.pyPos === 0 && item.cyPos > 0;
+        const posPct = isNewPos ? null : (item.pyPos > 0 ? ((item.cyPos - item.pyPos) / item.pyPos) * 100 : 0);
+        const unitDiff = item.cyUnits - item.pyUnits;
+        const isNewUnits = item.pyUnits === 0 && item.cyUnits > 0;
+        const unitPct = isNewUnits ? null : (item.pyUnits > 0 ? ((item.cyUnits - item.pyUnits) / item.pyUnits) * 100 : 0);
+        const sharePct = (item.cyPos / totalPortfolioCyPos) * 100;
+
+        return {
+          ...item,
+          posDiff,
+          posPct,
+          isNewPos,
+          unitDiff,
+          unitPct,
+          isNewUnits,
+          sharePct
+        };
+      });
+    }
+
+    const datasets = {
+      stores: enrichItems(rawStores),
+      categories: enrichItems(rawCategories),
+      skus: enrichItems(rawSkus)
+    };
+
+    const tableState = {
+      stores:     { search: "", filter: "all", sortKey: "cyPos", sortDir: "desc" },
+      categories: { search: "", filter: "all", sortKey: "cyPos", sortDir: "desc" },
+      skus:       { search: "", filter: "all", sortKey: "cyPos", sortDir: "desc" }
+    };
+
+    // =========================================================================
+    // 4. TABLE RENDERING, FILTERING & SORTING
+    // =========================================================================
+    function getFilteredAndSorted(type) {
+      const state = tableState[type];
+      let rows = [...datasets[type]];
+
+      // Filter by search
+      if (state.search.trim() !== "") {
+        const q = state.search.trim().toLowerCase();
+        rows = rows.filter(r => r.name.toLowerCase().includes(q));
+      }
+
+      // Filter by variance pill
+      if (state.filter === "positive") {
+        rows = rows.filter(r => Math.round(r.posDiff) > 0);
+      } else if (state.filter === "negative") {
+        rows = rows.filter(r => Math.round(r.posDiff) < 0);
+      }
+
+      // Sort
+      rows.sort((a, b) => {
+        let valA = a[state.sortKey];
+        let valB = b[state.sortKey];
+
+        // Handle "New" (null pct) gracefully when sorting by percentage
+        if (valA === null) valA = 999999;
+        if (valB === null) valB = 999999;
+
+        if (typeof valA === "string") {
+          return state.sortDir === "asc"
+            ? valA.localeCompare(valB)
+            : valB.localeCompare(valA);
+        }
+        return state.sortDir === "asc" ? valA - valB : valB - valA;
+      });
+
+      return rows;
+    }
+
+    function renderTable(type) {
+      const rows = getFilteredAndSorted(type);
+      const tbody = document.getElementById(`${type}-tbody`);
+      const tfoot = document.getElementById(`${type}-tfoot`);
+
+      if (rows.length === 0) {
+        const colSpan = type === "skus" ? 10 : 10;
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="${colSpan}" class="py-8 px-4 text-center text-slate-500 text-sm">
+              No matching records found for the active filter criteria.
+            </td>
+          </tr>
+        `;
+        tfoot.innerHTML = "";
+        return;
+      }
+
+      let bodyHtml = "";
+      rows.forEach(r => {
+        const roundedPosDiff = Math.round(r.posDiff);
+        const roundedUnitDiff = Math.round(r.unitDiff);
+        const posDiffBadge = getBadgeClasses(roundedPosDiff);
+        const posPctBadge = r.isNewPos ? "bg-[#F1F5F9] text-[#475569]" : getBadgeClasses(Math.round(r.posPct));
+        const unitDiffBadge = getBadgeClasses(roundedUnitDiff);
+        const unitPctBadge = r.isNewUnits ? "bg-[#F1F5F9] text-[#475569]" : getBadgeClasses(Math.round(r.unitPct));
+
+        if (type === "skus") {
+          bodyHtml += `
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-3 px-4 font-bold text-slate-500 tabular-nums">${r.rank}</td>
+              <td class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">${r.name}</td>
+              <td class="py-3 px-4 text-right font-semibold text-slate-900 tabular-nums">${formatDollar(r.cyPos)}</td>
+              <td class="py-3 px-4 text-right text-slate-600 tabular-nums">${formatDollar(r.pyPos)}</td>
+              <td class="py-3 px-4 text-right tabular-nums">
+                <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold ${posDiffBadge}">${formatSignedDollar(r.posDiff)}</span>
+              </td>
+              <td class="py-3 px-4 text-right tabular-nums">
+                <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold ${posPctBadge}">${r.isNewPos ? "New" : formatPct(r.posPct)}</span>
+              </td>
+              <td class="py-3 px-4 text-right font-semibold text-slate-900 tabular-nums">${formatInt(r.cyUnits)}</td>
+              <td class="py-3 px-4 text-right text-slate-600 tabular-nums">${formatInt(r.pyUnits)}</td>
+              <td class="py-3 px-4 text-right tabular-nums">
+                <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold ${unitDiffBadge}">${formatSignedInt(r.unitDiff)}</span>
+              </td>
+              <td class="py-3 px-4 text-right tabular-nums">
+                <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold ${unitPctBadge}">${r.isNewUnits ? "New" : formatPct(r.unitPct)}</span>
+              </td>
+            </tr>
+          `;
+        } else {
+          bodyHtml += `
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">${r.name}</td>
+              <td class="py-3 px-4 text-right font-semibold text-slate-900 tabular-nums">${formatDollar(r.cyPos)}</td>
+              <td class="py-3 px-4 text-right text-slate-600 tabular-nums">${formatDollar(r.pyPos)}</td>
+              <td class="py-3 px-4 text-right tabular-nums">
+                <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold ${posDiffBadge}">${formatSignedDollar(r.posDiff)}</span>
+              </td>
+              <td class="py-3 px-4 text-right tabular-nums">
+                <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold ${posPctBadge}">${formatPct(r.posPct)}</span>
+              </td>
+              <td class="py-3 px-4 text-right text-slate-600 font-medium tabular-nums">${formatSharePct(r.sharePct)}</td>
+              <td class="py-3 px-4 text-right font-semibold text-slate-900 tabular-nums">${formatInt(r.cyUnits)}</td>
+              <td class="py-3 px-4 text-right text-slate-600 tabular-nums">${formatInt(r.pyUnits)}</td>
+              <td class="py-3 px-4 text-right tabular-nums">
+                <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold ${unitDiffBadge}">${formatSignedInt(r.unitDiff)}</span>
+              </td>
+              <td class="py-3 px-4 text-right tabular-nums">
+                <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold ${unitPctBadge}">${formatPct(r.unitPct)}</span>
+              </td>
+            </tr>
+          `;
+        }
+      });
+
+      tbody.innerHTML = bodyHtml;
+
+      // Dynamic Grand Total / Subtotal Footer
+      const sumCyPos = rows.reduce((acc, r) => acc + r.cyPos, 0);
+      const sumPyPos = rows.reduce((acc, r) => acc + r.pyPos, 0);
+      const sumPosDiff = sumCyPos - sumPyPos;
+      const sumPosPct = sumPyPos > 0 ? ((sumCyPos - sumPyPos) / sumPyPos) * 100 : 0;
+      const sumSharePct = (sumCyPos / totalPortfolioCyPos) * 100;
+
+      const sumCyUnits = rows.reduce((acc, r) => acc + r.cyUnits, 0);
+      const sumPyUnits = rows.reduce((acc, r) => acc + r.pyUnits, 0);
+      const sumUnitDiff = sumCyUnits - sumPyUnits;
+      const sumUnitPct = sumPyUnits > 0 ? ((sumCyUnits - sumPyUnits) / sumPyUnits) * 100 : 0;
+
+      const totPosDiffBadge = getBadgeClasses(Math.round(sumPosDiff));
+      const totPosPctBadge = getBadgeClasses(Math.round(sumPosPct));
+      const totUnitDiffBadge = getBadgeClasses(Math.round(sumUnitDiff));
+      const totUnitPctBadge = getBadgeClasses(Math.round(sumUnitPct));
+
+      const totalLabel = type === "skus"
+        ? `Top ${rows.length} SKUs Subtotal`
+        : `Grand Total (${rows.length} ${type === "stores" ? "Stores" : "Categories"})`;
+
+      if (type === "skus") {
+        tfoot.innerHTML = `
+          <tr>
+            <td class="py-3.5 px-4 text-slate-400">—</td>
+            <td class="py-3.5 px-4 whitespace-nowrap">${totalLabel}</td>
+            <td class="py-3.5 px-4 text-right tabular-nums">${formatDollar(sumCyPos)}</td>
+            <td class="py-3.5 px-4 text-right text-slate-300 tabular-nums">${formatDollar(sumPyPos)}</td>
+            <td class="py-3.5 px-4 text-right tabular-nums">
+              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-extrabold ${totPosDiffBadge}">${formatSignedDollar(sumPosDiff)}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right tabular-nums">
+              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-extrabold ${totPosPctBadge}">${formatPct(sumPosPct)}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right tabular-nums">${formatInt(sumCyUnits)}</td>
+            <td class="py-3.5 px-4 text-right text-slate-300 tabular-nums">${formatInt(sumPyUnits)}</td>
+            <td class="py-3.5 px-4 text-right tabular-nums">
+              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-extrabold ${totUnitDiffBadge}">${formatSignedInt(sumUnitDiff)}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right tabular-nums">
+              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-extrabold ${totUnitPctBadge}">${formatPct(sumUnitPct)}</span>
+            </td>
+          </tr>
+        `;
+      } else {
+        tfoot.innerHTML = `
+          <tr>
+            <td class="py-3.5 px-4 whitespace-nowrap">${totalLabel}</td>
+            <td class="py-3.5 px-4 text-right tabular-nums">${formatDollar(sumCyPos)}</td>
+            <td class="py-3.5 px-4 text-right text-slate-300 tabular-nums">${formatDollar(sumPyPos)}</td>
+            <td class="py-3.5 px-4 text-right tabular-nums">
+              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-extrabold ${totPosDiffBadge}">${formatSignedDollar(sumPosDiff)}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right tabular-nums">
+              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-extrabold ${totPosPctBadge}">${formatPct(sumPosPct)}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right text-slate-200 tabular-nums">${formatSharePct(sumSharePct)}</td>
+            <td class="py-3.5 px-4 text-right tabular-nums">${formatInt(sumCyUnits)}</td>
+            <td class="py-3.5 px-4 text-right text-slate-300 tabular-nums">${formatInt(sumPyUnits)}</td>
+            <td class="py-3.5 px-4 text-right tabular-nums">
+              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-extrabold ${totUnitDiffBadge}">${formatSignedInt(sumUnitDiff)}</span>
+            </td>
+            <td class="py-3.5 px-4 text-right tabular-nums">
+              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-extrabold ${totUnitPctBadge}">${formatPct(sumUnitPct)}</span>
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 5. WEATHER TAB RENDERING
+    // =========================================================================
+    let activeWeatherCity = "all";
+
+    function renderWeather() {
+      const container = document.getElementById("weather-cards-grid");
+      const filteredMarkets = activeWeatherCity === "all"
+        ? weatherData
+        : weatherData.filter(m => m.city === activeWeatherCity);
+
+      container.innerHTML = filteredMarkets.map(market => {
+        const daysHtml = market.days.map(d => {
+          const isFreeze = d.low <= 38 && d.alert;
+          return `
+            <div class="rounded-xl p-3 border ${isFreeze ? 'bg-amber-50/70 border-amber-300' : 'bg-slate-50 border-slate-200/80'} flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs font-extrabold text-slate-800">
+                  <span>${d.day}</span>
+                  <span class="text-slate-500 font-semibold">${d.date}</span>
+                </div>
+                <div class="my-2.5 flex items-center gap-2">
+                  <!-- Crisp Sun SVG Icon -->
+                  <svg class="w-6 h-6 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
+                  </svg>
+                  <div class="tabular-nums">
+                    <span class="text-base font-extrabold text-slate-900">${d.high}°</span>
+                    <span class="text-xs font-semibold text-slate-500">/ ${d.low}°F</span>
+                  </div>
+                </div>
+                <div class="text-[11px] font-semibold ${isFreeze ? 'text-amber-900' : 'text-slate-700'} leading-snug">
+                  ${d.cond}
+                </div>
+              </div>
+              <div class="mt-2 pt-2 border-t border-slate-200/70 flex items-center justify-between text-[11px] text-slate-500 tabular-nums">
+                <span>Precip</span>
+                <span class="font-bold text-slate-700">${d.precip}%</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <h3 class="text-lg font-extrabold text-slate-900">${market.city}, ${market.state}</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">${market.badge}</span>
+              </div>
+              <span class="text-xs font-semibold text-slate-500">7-Day High / Low Outlook (°F)</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+              ${daysHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 6. CLIPBOARD (TSV) & CSV EXPORT
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-message");
+      toastMsg.textContent = msg;
+      toast.classList.remove("hidden", "translate-y-2", "opacity-0");
+      setTimeout(() => {
+        toast.classList.add("translate-y-2", "opacity-0");
+        setTimeout(() => toast.classList.add("hidden"), 300);
+      }, 2600);
+    }
+
+    function buildDelimitedText(type, delimiter) {
+      const rows = getFilteredAndSorted(type);
+      const lines = [];
+
+      if (type === "skus") {
+        lines.push(["Rank", "SKU Description", "CY POS", "PY POS", "POS Diff ($)", "POS %", "CY Units", "PY Units", "Unit Diff", "Unit %"].join(delimiter));
+        rows.forEach(r => {
+          lines.push([
+            r.rank,
+            `"${r.name}"`,
+            formatDollar(r.cyPos),
+            formatDollar(r.pyPos),
+            formatSignedDollar(r.posDiff),
+            r.isNewPos ? "New" : formatPct(r.posPct),
+            formatInt(r.cyUnits),
+            formatInt(r.pyUnits),
+            formatSignedInt(r.unitDiff),
+            r.isNewUnits ? "New" : formatPct(r.unitPct)
+          ].join(delimiter));
+        });
+      } else {
+        const entityLabel = type === "stores" ? "Store Name" : "Category";
+        lines.push([entityLabel, "CY POS", "PY POS", "POS Diff ($)", "POS %", "POS Share", "CY Units", "PY Units", "Unit Diff", "Unit %"].join(delimiter));
+        rows.forEach(r => {
+          lines.push([
+            `"${r.name}"`,
+            formatDollar(r.cyPos),
+            formatDollar(r.pyPos),
+            formatSignedDollar(r.posDiff),
+            formatPct(r.posPct),
+            formatSharePct(r.sharePct),
+            formatInt(r.cyUnits),
+            formatInt(r.pyUnits),
+            formatSignedInt(r.unitDiff),
+            formatPct(r.unitPct)
+          ].join(delimiter));
+        });
+      }
+      return lines.join("\n");
+    }
+
+    function copyTableTSV(type) {
+      const tsv = buildDelimitedText(type, "\t").replace(/"/g, "");
+      const textarea = document.createElement("textarea");
+      textarea.value = tsv;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Table copied to clipboard as TSV (ready for Excel/Sheets)");
+      } catch (err) {
+        showToast("Unable to copy table automatically");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function exportTableCSV(type) {
+      const csv = buildDelimitedText(type, ",");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", `lowes_scotts_${type}_insights.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast(`Exported lowes_scotts_${type}_insights.csv`);
+    }
+
+    // =========================================================================
+    // 7. EVENT LISTENERS (TABS, SEARCH, FILTERS, SORTING)
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      // Tab switching
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const viewSections = document.querySelectorAll(".view-section");
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+
+          tabBtns.forEach(b => {
+            b.classList.remove("bg-white", "text-slate-900", "shadow-md", "font-bold");
+            b.classList.add("bg-white/10", "text-slate-100", "font-semibold");
+          });
+          btn.classList.remove("bg-white/10", "text-slate-100", "font-semibold");
+          btn.classList.add("bg-white", "text-slate-900", "shadow-md", "font-bold");
+
+          viewSections.forEach(sec => sec.classList.add("hidden"));
+          document.getElementById(`view-${target}`).classList.remove("hidden");
+        });
+      });
+
+      // Setup search & filter pills for each table
+      ["stores", "categories", "skus"].forEach(type => {
+        const searchId = type === "stores" ? "store-search" : (type === "categories" ? "cat-search" : "sku-search");
+        const pillsId = type === "stores" ? "store-filter-pills" : (type === "categories" ? "cat-filter-pills" : "sku-filter-pills");
+
+        document.getElementById(searchId).addEventListener("input", e => {
+          tableState[type].search = e.target.value;
+          renderTable(type);
+        });
+
+        const pillsContainer = document.getElementById(pillsId);
+        pillsContainer.querySelectorAll(".filter-pill").forEach(pill => {
+          pill.addEventListener("click", () => {
+            pillsContainer.querySelectorAll(".filter-pill").forEach(p => {
+              p.classList.remove("bg-[#004990]", "text-white", "font-bold");
+              p.classList.add("bg-white", "text-slate-700", "border", "border-slate-300", "font-semibold");
+            });
+            pill.classList.remove("bg-white", "text-slate-700", "border", "border-slate-300", "font-semibold");
+            pill.classList.add("bg-[#004990]", "text-white", "font-bold");
+
+            tableState[type].filter = pill.getAttribute("data-filter");
+            renderTable(type);
+          });
+        });
+
+        // Sortable column headers
+        const tableEl = document.getElementById(`${type}-table`);
+        tableEl.querySelectorAll("th[data-sort]").forEach(th => {
+          th.addEventListener("click", () => {
+            const key = th.getAttribute("data-sort");
+            if (tableState[type].sortKey === key) {
+              tableState[type].sortDir = tableState[type].sortDir === "asc" ? "desc" : "asc";
+            } else {
+              tableState[type].sortKey = key;
+              tableState[type].sortDir = key === "name" || key === "rank" ? "asc" : "desc";
+            }
+
+            tableEl.querySelectorAll(".sort-ind").forEach(ind => (ind.textContent = ""));
+            th.querySelector(".sort-ind").textContent = tableState[type].sortDir === "asc" ? "▲" : "▼";
+
+            renderTable(type);
+          });
+        });
+
+        // Initial render
+        renderTable(type);
+      });
+
+      // Weather city filter pills
+      document.querySelectorAll(".weather-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".weather-pill").forEach(p => {
+            p.classList.remove("bg-[#004990]", "text-white", "shadow-sm", "font-bold");
+            p.classList.add("bg-slate-100", "text-slate-700", "font-semibold");
+          });
+          pill.classList.remove("bg-slate-100", "text-slate-700", "font-semibold");
+          pill.classList.add("bg-[#004990]", "text-white", "shadow-sm", "font-bold");
+
+          activeWeatherCity = pill.getAttribute("data-city");
+          renderWeather();
+        });
+      });
+
+      renderWeather();
+    });
+  </script>
+</body>
+</html>
